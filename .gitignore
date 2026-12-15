@@ -1,0 +1,8 @@
+node_modules/
+www/
+android/build/
+app-info.json
+release-notes.txt
+*.keystore
+*.p12
+*.jks
