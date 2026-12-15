@@ -2,6 +2,33 @@
 
 Neueste Version steht oben.
 
+## v0.15 (Neue Oberfläche, Hell/Dunkel, Deutsch/Englisch, APK über GitHub)
+- Neue Navigation: untere Leiste (Start, Spiele, Zufall, Sounds, Online, Mehr). Jede Seite hat Zurück, Titel, ⋮-Menü und (i)-Hilfe.
+- Spielgenerator und Zufallsgenerator sind jetzt eine Seite „Zufall“ (Spiel ziehen, Zahlen, Bingo). Der Lostopf füllt sich beim ersten Ziehen automatisch und neu, wenn Filter geändert werden.
+- Spiele: Tippen öffnet eine eigene Seite mit den Regeln; Bearbeiten, Teilen und Löschen über ⋯ oder Wischen nach links. Löschen (Spiele, Kategorien, Sounds, alle Daten) ist rückgängig machbar.
+- Alle Emojis als Symbole sind durch ein eigenes Icon-Set ersetzt. Gespeicherte Emoji-Bilder deiner Spiele werden automatisch auf passende Icons abgebildet; Daten, Export und Import bleiben kompatibel (neues Feld `iconKey`).
+- Neu: Themes Hell, Dunkel und System; Sprachen Deutsch und Englisch (Einstellungen unter Mehr). Spielnamen und Regeltexte bleiben deine Daten und werden nicht übersetzt.
+- Design-Feinschliff: verschachtelte Radien nach Formel, halbtransparente Rahmen, OKLCH-Farben mit gleicher Helligkeit der Statusfarben, Dialoge eine Stufe heller, weiche Scrollränder, Icon-Wechsel-Animation, `dvh`.
+- Alle Bedienelemente mindestens 56 px hoch; Hinweise unter Überschriften sind in das (i)-Menü gewandert.
+- Android: signierte Release-APK per GitHub Action „Android-Release“, Update-Suche gegen GitHub-Releases, Launcher-Icons.
+- Technik: Code in `css/` und `js/` aufgeteilt, Sounds und mitgelieferte Spiele in eigenen Dateien. Neue Projektdateien: `AI_RULES.md`, `ROADMAP.md`, `docs/CREDITS.md`, `version.properties`.
+
+## v0.14 (Multiplayer – alle Spiele)
+- Alle 15 Spiele sind jetzt multiplayerfähig, einschließlich der Teamspiele (Log In Team, Tannenbaum). Spielwertung strikt nach den Regeltexten; offene Regelpunkte sind Host-Einstellungen beim Spielstart (Details in SPIELANALYSE.md).
+- Neue Eingabearten: Aktions-Buttons (Loggen, Joker, Sargspiel-Ereignisse, ungültiger Wurf), Kegelbilder bei Fuchsjagd, freie Platzierung bei Rechenkette, Bingo-Felder.
+- Schiffe versenken: Segelboot mit 7 Strichen wird gezeichnet; bei Treffern fallen die Striche vom Mast aus weg (der Balken zuletzt), nach 7 Treffern ist das Boot versenkt. Gosse und Zahlen, die im Kreis wieder beim Werfer landen, sind Eigentreffer.
+- Host kann verlangen, dass Einträge von Mitspielern bestätigt werden. Ablehnen storniert den Eintrag.
+- Android: Grundlage für die APK (Capacitor, GitHub-Action „Android-APK“). Siehe SETUP-MULTIPLAYER.md.
+- Für bestehende Multiplayer-Installationen: `supabase/schema.sql` erneut im SQL-Editor ausführen.
+
+## v0.13 (Multiplayer – Vorabversion)
+- Neuer Tab **Multiplayer**: Runde erstellen, per Code oder Link beitreten, gemeinsame Live-Rangliste auf allen Geräten (Supabase, Echtzeit).
+- Host-System: Host-Rolle übertragbar, eigener Host pro Spiel möglich, Teilnehmer entfernen, Eingabe sperren, Host-Übernahme, wenn der Host offline ist.
+- Ergebnis-Eingabe wählbar: Host trägt für alle ein oder jeder trägt selbst ein (nur eigene Werte). Einträge lassen sich rückgängig machen.
+- Multiplayerfähig sind zunächst: In die Vollen, Berg- und Talbahn, Hohe Hausnummer, Niedrige Hausnummer, Miteinander. Die übrigen Spiele folgen (Analyse: SPIELANALYSE.md).
+- Ohne Einrichtung (leere `mp/config.js`) bleibt die App rein lokal und verhält sich wie v0.12. Bestehende Spiele, Regeln, Sounds und Daten sind unverändert.
+- Neue Dateien: `mp/` (Module), `supabase/schema.sql`, `SETUP-MULTIPLAYER.md`, `SPIELANALYSE.md`.
+
 ## v0.12
 - Teilen per Link: Pro Spiel („🔗 Teilen“) oder für alle Spiele samt Kategorien. Der Link enthält die Daten selbst, es wird kein Server benötigt. Wer ihn öffnet, sieht eine Auswahl und kann die Spiele importieren.
 - Export als Datei: Pro Spiel („📄 Datei“) oder alles zusammen inkl. eigener Sounds (Einstellungen → „Alles als Datei sichern“). Auf dem Handy öffnet sich dafür das Teilen-Menü (z. B. WhatsApp).

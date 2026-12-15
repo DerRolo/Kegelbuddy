@@ -1,0 +1,6 @@
+{
+  "appId": "de.kegelbuddy.app",
+  "appName": "KegelBuddy",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
